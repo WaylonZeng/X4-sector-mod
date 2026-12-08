@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新星区的星域/星区/区域都在 maps/newdawn/newdawn_map.xml 里。
+     名字统一用 NewDawn_ 开头：本体的通配规则（cluster_* / zone* / highway* …）都不会误匹配到它们。 -->
+<diff>
+  <add sel="/index">
+    <entry name="NewDawn_*" value="extensions\newdawn_sector\maps\newdawn\newdawn_map" />
+  </add>
+</diff>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  新纪元星区的属性。文字在 t/ 下 page 73500。
+  - 无主：不加任何空间站，所以不属于任何势力（在这里建站不用付地块费）
+  - god="false"：开局/新星域生成时不往这里放任何 NPC 空间站（原版 god.xml 会往无主星区放海盗/SCA 的毒品厂）
+  - factionlogic="false"：各势力的经济/军事脚本不来这里扩张建站（两个属性的说明见 libraries.xsd，原版有星区这么用）
+  - 日照 1.5（适合能量电池）
+  - 矿：固体 4 种（矿石/硅/冰/Nividium）填进小行星带，气体 3 种（氢/氦/甲烷）填进星云。
+    9.0 起矿产量由 <resourceareas> 决定，ref 的格式是 大小_商品_产量_采集速度（regionyields.xml），
+    这里只用了原版 mapdefaults 里已经出现过的组合
+-->
+<diff>
+  <add sel="/defaults">
+    <dataset macro="NewDawn_Cluster_macro">
+      <properties>
+        <identification name="{73500,1}" description="{73500,2}" />
+        <sounds>
+          <music ref="music_soundtrack_argon" />
+        </sounds>
+        <system>
+          <space environment="{1042,12011}" />
+          <suns>
+            <sun class="{1042,13091}" />
+          </suns>
+        </system>
+      </properties>
+    </dataset>
+    <dataset macro="NewDawn_Sector_macro">
+      <properties>
+        <identification name="{73500,11}" description="{73500,12}" />
+        <resourceareas>
+          <!-- 矿石 -->
+          <resourcearea amount="3" ref="sphere_large_ore_high_average" />
+          <resourcearea amount="2" ref="sphere_medium_ore_veryhigh_slow" />
+          <resourcearea amount="4" ref="sphere_small_ore_high_slow" />
+          <!-- 硅 -->
+          <resourcearea amount="3" ref="sphere_large_silicon_high_slow" />
+          <resourcearea amount="3" ref="sphere_medium_silicon_medium_fast" />
+          <!-- 冰 -->
+          <resourcearea amount="2" ref="sphere_large_ice_high_slow" />
+          <resourcearea amount="2" ref="sphere_medium_ice_medium_average" />
+          <!-- Nividium -->
+          <resourcearea amount="2" ref="sphere_medium_nividium_high_average" />
+          <resourcearea amount="2" ref="sphere_small_nividium_low_fast" />
+          <!-- 氢 / 氦 / 甲烷 -->
+          <resourcearea amount="3" ref="sphere_large_hydrogen_high_average" />
+          <resourcearea amount="2" ref="sphere_large_helium_high_average" />
+          <resourcearea amount="2" ref="sphere_large_methane_high_average" />
+        </resourceareas>
+        <!-- 资源区只在这个盒子里生成（相对星区中心，同原版 Cluster_01_Sector002 的写法）：两片区域离中心约 100 km、半径 70 km -->
+        <resourcebounds>
+          <max x="170000" y="40000" z="170000" />
+        </resourcebounds>
+        <area sunlight="1.5" economy="0.5" security="0.5" god="false" factionlogic="false" />
+      </properties>
+    </dataset>
+  </add>
+</diff>

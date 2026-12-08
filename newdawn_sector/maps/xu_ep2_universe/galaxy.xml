@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  星图补丁（写法同官方 DLC 的 galaxy.xml）：
+  1. 在六边形网格的空格 A (-75,000,000 / 43,300,000) 放新星域：紧挨 Argon Prime 右上方，往 Hatikvah's Choice I 方向
+  2. 原来的超级高速公路 ClusterGate014To029（Argon Prime Zone003 的加速器门 ⇄ Hatikvah's Choice I Zone003 的加速器门）
+     改成：Argon Prime 的门 ⇄ 新星区门 1
+  3. 新连接：新星区门 2 ⇄ Hatikvah's Choice I 的门
+  两端原版的门本身不动，只改它们连到哪里。
+-->
+<diff>
+  <add sel="/macros/macro[@name='XU_EP2_universe_macro']/connections">
+    <connection name="NewDawn_Cluster_connection" ref="clusters">
+      <offset>
+        <position x="-75000000" y="0" z="43300000" />
+      </offset>
+      <macro ref="NewDawn_Cluster_macro" connection="galaxy" />
+    </connection>
+    <connection name="NewDawnGateToHatikvah" ref="destination" path="../NewDawn_Cluster_connection/NewDawn_Sector_connection/NewDawn_Zone02_connection/connection_NewDawnGateToHatikvah">
+      <macro connection="destination" path="../../../../../Cluster_29_connection/Cluster_29_Sector001_connection/Zone003_Cluster_29_Sector001_connection/connection_ClusterGate029To014" />
+    </connection>
+  </add>
+  <replace sel="/macros/macro[@name='XU_EP2_universe_macro']/connections/connection[@name='ClusterGate014To029']/macro/@path">../../../../../NewDawn_Cluster_connection/NewDawn_Sector_connection/NewDawn_Zone01_connection/connection_NewDawnGateToArgon</replace>
+</diff>

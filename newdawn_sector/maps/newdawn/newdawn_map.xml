@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  新纪元星区（New Dawn）的星域 / 星区 / 区域。名字都以 NewDawn_ 开头（index/macros.xml 指到这个文件）。
+  - 星域外观借用 Cluster_25 的背景（黄巨星、没有行星），不会出现第二个“Argon Prime 行星”
+  - 门 1（Zone01）在星区左下边缘，朝向 Argon Prime（方位 -120°）；门 2（Zone02）在右上边缘，朝向 Hatikvah's Choice I（方位 30°）
+    两门相距约 100 km，门都朝星区里面（同原版两端的加速器门）
+  - 小行星带在西北、气体星云在东南，都避开两门之间的直线航道
+  - 没有任何空间站（libraries/god.xml 不加条目）
+-->
+<macros>
+  <macro name="NewDawn_Cluster_macro" class="cluster">
+    <component ref="standardcluster" />
+    <connections>
+      <connection name="NewDawn_Sector_connection" ref="sectors">
+        <macro ref="NewDawn_Sector_macro" connection="cluster" />
+      </connection>
+      <connection name="NewDawn_Region_Asteroids_connection" ref="regions">
+        <offset>
+          <position x="-70000" y="0" z="70000" />
+        </offset>
+        <macro name="NewDawn_Region_Asteroids_macro">
+          <component connection="cluster" ref="standardregion" />
+          <properties>
+            <region ref="newdawn_region_asteroids" />
+          </properties>
+        </macro>
+      </connection>
+      <connection name="NewDawn_Region_Nebula_connection" ref="regions">
+        <offset>
+          <position x="70000" y="0" z="-70000" />
+        </offset>
+        <macro name="NewDawn_Region_Nebula_macro">
+          <component connection="cluster" ref="standardregion" />
+          <properties>
+            <region ref="newdawn_region_nebula" />
+          </properties>
+        </macro>
+      </connection>
+      <connection ref="content">
+        <macro>
+          <component connection="space" ref="Cluster_25" />
+        </macro>
+      </connection>
+    </connections>
+  </macro>
+
+  <macro name="NewDawn_Sector_macro" class="sector">
+    <component ref="standardsector" />
+    <connections>
+      <connection name="NewDawn_Zone01_connection" ref="zones">
+        <offset>
+          <position x="-43301.6" y="0" z="-24999.4" />
+        </offset>
+        <macro ref="NewDawn_Zone01_macro" connection="sector" />
+      </connection>
+      <connection name="NewDawn_Zone02_connection" ref="zones">
+        <offset>
+          <position x="25000.6" y="0" z="43301.0" />
+        </offset>
+        <macro ref="NewDawn_Zone02_macro" connection="sector" />
+      </connection>
+    </connections>
+  </macro>
+
+  <!-- 门 1：连 Argon Prime（galaxy.xml 把原版 ClusterGate014To029 改指到这里） -->
+  <macro name="NewDawn_Zone01_macro" class="zone">
+    <component ref="standardzone" />
+    <connections>
+      <connection name="connection_NewDawnGateToArgon" ref="gates">
+        <offset>
+          <position x="0" y="500" z="0" />
+          <quaternion qx="0" qy="0.5000055001" qz="0" qw="0.8660222283" />
+        </offset>
+        <macro ref="props_gates_anc_gate_macro" connection="space" />
+      </connection>
+    </connections>
+  </macro>
+
+  <!-- 门 2：连 Hatikvah's Choice I（galaxy.xml 的 NewDawnGateToHatikvah） -->
+  <macro name="NewDawn_Zone02_macro" class="zone">
+    <component ref="standardzone" />
+    <connections>
+      <connection name="connection_NewDawnGateToHatikvah" ref="gates">
+        <offset>
+          <position x="0" y="500" z="0" />
+          <quaternion qx="0" qy="0.9659241825" qz="0" qw="-0.2588251798" />
+        </offset>
+        <macro ref="props_gates_anc_gate_macro" connection="space" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新纪元星区（New Dawn）：Argon Prime 和 Hatikvah's Choice I 之间的新星区，超级高速公路从中穿过。
+     改了星图 → save="true"：用了它的存档以后离不开它（关掉 Mod 会读不了档）。content.xml 不要放中文。 -->
+<content
+  id="newdawn_sector"
+  name="New Dawn Sector"
+  description="Adds an empty, resource-rich sector between Argon Prime and Hatikvah's Choice I. The superhighway between them now runs through it. No NPC stations - build your headquarters here."
+  author="zengweilong0511"
+  version="001"
+  date="2026-11-06"
+  save="true"
+  sync="false">
+  <text language="44" description="Adds an empty, resource-rich sector between Argon Prime and Hatikvah's Choice I. The superhighway now runs through it. No NPC stations." />
+</content>

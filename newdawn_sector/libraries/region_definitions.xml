@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  新纪元星区的两片资源区（照抄原版 region_definitions.xml 里官方给 Mod 作者的模板
+  region_cluster_XYZ_sector_001_asteroids_1 / _nebula_1，半径从 100 km 改成 70 km，避开两门之间的航道）。
+  9.0 起矿产量不写在这里，而是写在 mapdefaults.xml 星区的 <resourceareas>（见那个文件）。
+-->
+<diff>
+  <add sel="/regions">
+    <region name="newdawn_region_asteroids" density="0.10" rotation="0" noisescale="15000" seed="8888" minnoisevalue="0.0" maxnoisevalue="1">
+      <boundary class="sphere">
+        <size r="70000" />
+      </boundary>
+      <falloff>
+        <radial>
+          <step position="0.0" value="1.0" />
+          <step position="0.5" value="1.0" />
+          <step position="1.0" value="0.0" />
+        </radial>
+      </falloff>
+      <fields>
+        <!-- Ore -->
+        <asteroid groupref="asteroid_ore_xxl" lodrule="asteroidxl" densityfactor="1.1" rotation="0" rotationvariation="4" noisescale="15000" seed="8889" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ore_xl" lodrule="asteroidxl" densityfactor="1.1" rotation="0" rotationvariation="4" noisescale="15000" seed="8889" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ore_l" densityfactor="1.0" rotation="0" rotationvariation="4" noisescale="15000" seed="8888" minnoisevalue="0.7" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ore_m" densityfactor="2" rotation="0" rotationvariation="8" noisescale="15000" seed="8888" minnoisevalue="0.7" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ore_s" densityfactor="2" rotation="0" rotationvariation="16" noisescale="1500" seed="8888" minnoisevalue="0.7" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ore_xs" densityfactor="0.60" rotation="0" rotationvariation="32" noisescale="1500" seed="8888" minnoisevalue="0.65" maxnoisevalue="1"/>
+        <!-- Silicon -->
+        <asteroid groupref="asteroid_silicon_xl" lodrule="asteroidxl" densityfactor="0.051" rotation="0" rotationvariation="4" noisescale="24000" seed="26041984" minnoisevalue="0.7" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_silicon_l" densityfactor="1" rotation="0" rotationvariation="4" noisescale="15000" seed="8888" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_silicon_m" densityfactor="2" rotation="0" rotationvariation="8" noisescale="15000" seed="8888" minnoisevalue="0.6" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_silicon_s" densityfactor="2" rotation="0" rotationvariation="16" noisescale="1500" seed="8888" minnoisevalue="0.5" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_silicon_xs" densityfactor="1" rotation="0" rotationvariation="32" noisescale="1500" seed="8888" minnoisevalue="0.35" maxnoisevalue="1"/>
+        <!-- Ice -->
+        <asteroid groupref="asteroid_ice_xl" lodrule="asteroidxl" densityfactor="1.0" rotation="0" rotationvariation="4" noisescale="35000" seed="26041984" minnoisevalue="0.05" maxnoisevalue="0.25"/>
+        <asteroid groupref="asteroid_ice_l" densityfactor="1" rotation="0" rotationvariation="8" noisescale="5000" seed="26041984" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ice_m" densityfactor="1" rotation="0" rotationvariation="16" noisescale="5000" seed="26041984" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ice_s" densityfactor="1" rotation="0" rotationvariation="32" noisescale="5000" seed="26041984" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_ice_xs" densityfactor="1" rotation="0" rotationvariation="64" noisescale="5000" seed="26041984" minnoisevalue="0.75" maxnoisevalue="1"/>
+        <!-- Nividium -->
+        <asteroid groupref="asteroid_nividium_l" densityfactor="0.25" rotation="0" rotationvariation="4" noisescale="15000" seed="8888" minnoisevalue="0.85" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_nividium_s" densityfactor="15" rotation="360" rotationvariation="16" noisescale="1500" seed="2001" minnoisevalue="0.5" maxnoisevalue="1"/>
+        <asteroid groupref="asteroid_nividium_xs" densityfactor="5" rotation="360" rotationvariation="32" noisescale="1500" seed="2001" minnoisevalue="0.35" maxnoisevalue="1"/>
+      </fields>
+    </region>
+    <region name="newdawn_region_nebula" density="0.10" rotation="0" noisescale="15000" seed="8888" minnoisevalue="0.0" maxnoisevalue="1">
+      <boundary class="sphere">
+        <size r="70000" />
+      </boundary>
+      <falloff>
+        <radial>
+          <step position="0.0" value="1.0" />
+          <step position="0.5" value="1.0" />
+          <step position="1.0" value="0.0" />
+        </radial>
+      </falloff>
+      <fields>
+        <volumetricfog multiplier="1.0" medium="fog_asteroidbelt" texture="assets/textures/environments/fog_pattern_01_gui" lodrule="nebulafar" size="16000" densityfactor="1.0" rotation="360" rotationvariation="0.5" noisescale="10000" seed="3214" minnoisevalue="0.0" maxnoisevalue="1.0" distancefactor="0.0" />
+        <nebula ref="fogpattern_v2_macro" localred="16" localgreen="19" localblue="22" localdensity="0.0" uniformred="117" uniformgreen="107" uniformblue="129" uniformdensity="8.5" backgroundfog="true" resources="hydrogen"/>
+        <nebula ref="fogpattern_v2_macro" localred="16" localgreen="19" localblue="22" localdensity="0.0" uniformred="10" uniformgreen="14" uniformblue="20" uniformdensity="0.3" backgroundfog="false" resources="helium"/>
+        <nebula ref="fogpattern_v2_macro" localred="16" localgreen="19" localblue="22" localdensity="0.0" uniformred="10" uniformgreen="14" uniformblue="20" uniformdensity="0.3" backgroundfog="false" resources="methane"/>
+      </fields>
+    </region>
+  </add>
+</diff>

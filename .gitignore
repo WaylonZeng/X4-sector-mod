@@ -1,0 +1,5 @@
+_deps/
+__pycache__/
+*.pyc
+dist/
+tools/.xsd_cache/
